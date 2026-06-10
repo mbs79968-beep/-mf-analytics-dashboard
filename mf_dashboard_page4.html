@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>India MF Industry — Page 4: SIP & Market Trends</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  :root{--bg:#080E1A;--surface1:#0D1524;--surface2:#111D2E;--border:rgba(255,255,255,0.07);
+    --blue:#4B8EF8;--gold:#F5A623;--green:#22D3A0;--red:#F96060;--purple:#A78BFA;--pink:#EC6FD6;
+    --text:#E6EDF8;--muted:#617291;--label:#8FA4C0;}
+  body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--text);min-height:100vh;}
+  .header{display:flex;align-items:center;justify-content:space-between;padding:18px 32px 16px;
+    border-bottom:1px solid var(--border);background:linear-gradient(90deg,#080E1A 0%,#0C1728 60%,#0A1420 100%);}
+  .header-left{display:flex;align-items:center;gap:14px;}
+  .header-badge{width:38px;height:38px;background:linear-gradient(135deg,#F5A623 0%,#D4800A 100%);
+    border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;
+    box-shadow:0 0 18px rgba(245,166,35,0.35);}
+  .header-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;letter-spacing:0.02em;}
+  .header-sub{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:0.06em;text-transform:uppercase;}
+  .header-right{display:flex;align-items:center;gap:20px;}
+  .page-pill{background:rgba(245,166,35,0.12);border:1px solid rgba(245,166,35,0.3);border-radius:20px;
+    padding:4px 14px;font-size:11px;color:var(--gold);font-weight:600;letter-spacing:0.05em;}
+  .date-tag{font-size:11px;color:var(--muted);background:rgba(255,255,255,0.04);border:1px solid var(--border);
+    border-radius:6px;padding:4px 10px;}
+  .nav{display:flex;padding:0 32px;border-bottom:1px solid var(--border);background:var(--surface1);}
+  .nav-tab{padding:11px 18px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;
+    border-bottom:2px solid transparent;transition:all 0.2s;letter-spacing:0.03em;}
+  .nav-tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+  a.nav-tab { text-decoration:none; display:inline-block; }
+  .nav-tab:hover:not(.active){color:var(--label);}
+  .dashboard{padding:20px 32px 28px;display:flex;flex-direction:column;gap:18px;}
+
+  .slicer-bar{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:14px;align-items:center;
+    background:var(--surface1);border:1px solid var(--border);border-radius:12px;padding:14px 18px;}
+  .slicer-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;
+    font-weight:600;display:flex;align-items:center;gap:7px;}
+  .slicer-group{display:flex;flex-direction:column;gap:6px;}
+  .slicer-group>span{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;}
+  .slicer-select{background:var(--surface2);border:1px solid var(--border);color:var(--text);
+    border-radius:7px;padding:8px 12px;font-size:12px;font-family:inherit;cursor:pointer;appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23617291' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;padding-right:30px;transition:border-color 0.2s;}
+  .slicer-select:focus{outline:none;border-color:var(--gold);}
+  .reset-btn{background:rgba(249,96,96,0.1);border:1px solid rgba(249,96,96,0.25);color:var(--red);
+    border-radius:7px;padding:8px 14px;font-size:11px;font-weight:600;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+  .reset-btn:hover{background:rgba(249,96,96,0.18);}
+
+  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .kpi-card{background:var(--surface1);border:1px solid var(--border);border-radius:12px;
+    padding:16px 18px 14px;position:relative;overflow:hidden;transition:border-color 0.25s,transform 0.2s;}
+  .kpi-card:hover{border-color:rgba(245,166,35,0.25);transform:translateY(-2px);}
+  .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+  .kpi-card.blue::before{background:linear-gradient(90deg,#4B8EF8,#2244AA);}
+  .kpi-card.gold::before{background:linear-gradient(90deg,#F5A623,#D4800A);}
+  .kpi-card.green::before{background:linear-gradient(90deg,#22D3A0,#0DA87E);}
+  .kpi-card.purple::before{background:linear-gradient(90deg,#A78BFA,#7C3AED);}
+  .kpi-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;margin-bottom:12px;}
+  .kpi-card.blue .kpi-icon{background:rgba(75,142,248,0.15);}
+  .kpi-card.gold .kpi-icon{background:rgba(245,166,35,0.15);}
+  .kpi-card.green .kpi-icon{background:rgba(34,211,160,0.15);}
+  .kpi-card.purple .kpi-icon{background:rgba(167,139,250,0.15);}
+  .kpi-label{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:500;margin-bottom:6px;}
+  .kpi-value{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;letter-spacing:-0.02em;line-height:1;}
+  .kpi-card.blue .kpi-value{color:var(--blue);}
+  .kpi-card.gold .kpi-value{color:var(--gold);}
+  .kpi-card.green .kpi-value{color:var(--green);}
+  .kpi-card.purple .kpi-value{color:var(--purple);}
+  .kpi-sub{font-size:10px;color:var(--muted);margin-top:5px;}
+  .kpi-delta{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;margin-top:8px;padding:2px 8px;border-radius:20px;}
+  .kpi-delta.up{background:rgba(34,211,160,0.1);color:var(--green);}
+
+  .chart-card{background:var(--surface1);border:1px solid var(--border);border-radius:12px;padding:20px 22px 18px;}
+  .chart-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;}
+  .chart-title{font-size:13px;font-weight:600;}
+  .chart-subtitle{font-size:10.5px;color:var(--muted);margin-top:3px;}
+  .chart-badge{font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:0.04em;}
+  .badge-blue{background:rgba(75,142,248,0.12);color:var(--blue);}
+  .badge-gold{background:rgba(245,166,35,0.12);color:var(--gold);}
+  .badge-green{background:rgba(34,211,160,0.12);color:var(--green);}
+  .badge-combo{background:rgba(167,139,250,0.12);color:var(--purple);}
+  .chart-wrap{position:relative;}
+  .grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;}
+
+  /* HEATMAP */
+  .heat-table{width:100%;border-collapse:collapse;font-size:10px;}
+  .heat-table th{color:var(--muted);font-weight:600;font-size:9px;padding:5px 3px;text-align:center;text-transform:uppercase;letter-spacing:0.03em;}
+  .heat-table th.cat-h{text-align:left;padding-left:4px;}
+  .heat-table td.cat-c{text-align:left;color:var(--label);font-weight:500;font-size:10px;padding:3px 6px 3px 4px;white-space:nowrap;}
+  .heat-cell{text-align:center;padding:0;}
+  .heat-cell div{padding:6px 2px;border-radius:3px;color:#0a0e16;font-weight:600;font-size:9.5px;margin:1px;transition:transform 0.1s;cursor:default;}
+  .heat-cell div:hover{transform:scale(1.08);outline:1px solid rgba(255,255,255,0.4);}
+
+  .section-label{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:600;color:var(--muted);
+    text-transform:uppercase;letter-spacing:0.1em;}
+  .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+  .footer{padding:12px 32px;border-top:1px solid var(--border);display:flex;align-items:center;
+    justify-content:space-between;background:var(--surface1);}
+  .footer-note{font-size:10px;color:var(--muted);}
+  .footer-brand{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:6px;}
+  .footer-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;box-shadow:0 0 6px var(--gold);}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="header-badge">📉</div>
+    <div>
+      <div class="header-title">India Mutual Fund Dashboard</div>
+      <div class="header-sub">AMFI Industry Analytics · FY 2022–2025</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="page-pill">PAGE 4 · SIP &amp; MARKET TRENDS</span>
+    <span class="date-tag">📅 Jan 2022 – Dec 2025</span>
+  </div>
+</div>
+
+<div class="nav">
+  <a class="nav-tab" href="mf_dashboard_page1.html">🏭 Industry Overview</a>
+  <a class="nav-tab" href="mf_dashboard_page2.html">📈 Fund Performance</a>
+  <a class="nav-tab" href="mf_dashboard_page3.html">👥 Investor Analytics</a>
+  <a class="nav-tab active" href="mf_dashboard_page4.html">📉 SIP &amp; Market Trends</a>
+</div>
+  <div class="nav-tab">📈 Fund Performance</div>
+  <div class="nav-tab">👥 Investor Analytics</div>
+  <div class="nav-tab active">📉 SIP &amp; Market Trends</div>
+</div>
+
+<div class="dashboard">
+
+  <div class="slicer-bar">
+    <div class="slicer-label">⚙️ Filters</div>
+    <div class="slicer-group"><span>Year</span>
+      <select class="slicer-select" id="yearSlicer"><option value="">All Years (2022–2025)</option></select></div>
+    <div class="slicer-group"><span>Category (heatmap &amp; top-5)</span>
+      <select class="slicer-select" id="catSlicer"><option value="">All Categories</option></select></div>
+    <div style="display:flex;align-items:flex-end;justify-content:flex-end;">
+      <button class="reset-btn" id="resetBtn">↺ Reset filters</button>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="section-label">Key Performance Indicators</div>
+  <div class="kpi-row">
+    <div class="kpi-card gold"><div class="kpi-icon">🔄</div><div class="kpi-label">SIP Accounts Growth YoY</div>
+      <div class="kpi-value" id="kpiYoY">+10.0%</div><div class="kpi-sub">8.50 → 9.35 Cr accounts</div>
+      <div class="kpi-delta up" id="kpiYoYBadge">▲ Dec'24 vs Dec'25</div></div>
+    <div class="kpi-card green"><div class="kpi-icon">💸</div><div class="kpi-label">Latest Monthly SIP</div>
+      <div class="kpi-value" id="kpiSip">₹31,002</div><div class="kpi-sub">Crore · Dec 2025</div></div>
+    <div class="kpi-card blue"><div class="kpi-icon">📂</div><div class="kpi-label">Active SIP Accounts</div>
+      <div class="kpi-value" id="kpiAcct">9.35 Cr</div><div class="kpi-sub">As of Dec 2025</div></div>
+    <div class="kpi-card purple"><div class="kpi-icon">🏦</div><div class="kpi-label">SIP AUM</div>
+      <div class="kpi-value" id="kpiAum">₹15.9L</div><div class="kpi-sub">Lakh Crore · Dec 2025</div></div>
+  </div>
+
+  <!-- DUAL AXIS -->
+  <div class="section-label">SIP Inflow vs Market Index</div>
+  <div class="chart-card">
+    <div class="chart-header">
+      <div><div class="chart-title">SIP Inflow vs NIFTY 50 Trend</div>
+        <div class="chart-subtitle">Monthly SIP inflow (₹ Cr, bars) + NIFTY 50 close (line) · 2022–2025</div></div>
+      <span class="chart-badge badge-combo">DUAL-AXIS COMBO</span>
+    </div>
+    <div class="chart-wrap" style="height:280px;"><canvas id="comboChart"></canvas></div>
+  </div>
+
+  <!-- HEATMAP + TOP5 -->
+  <div class="section-label">Category Inflow Dynamics — FY 2024–25</div>
+  <div class="grid2">
+    <div class="chart-card">
+      <div class="chart-header">
+        <div><div class="chart-title">Category Inflows Heatmap</div>
+          <div class="chart-subtitle">Net inflow (₹ Cr) · rows = category, cols = month</div></div>
+        <span class="chart-badge badge-gold">HEATMAP</span>
+      </div>
+      <div class="chart-wrap" id="heatWrap" style="overflow-x:auto;"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <div><div class="chart-title">Top 5 Categories by Net Inflow</div>
+          <div class="chart-subtitle">Highest cumulative FY25 net inflow (₹ Cr)</div></div>
+        <span class="chart-badge badge-green">BAR</span>
+      </div>
+      <div class="chart-wrap" style="height:300px;"><canvas id="top5Chart"></canvas></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-note">Source: AMFI India · monthly_sip + category_inflows · NIFTY 50 reconstructed monthly close (index_data.csv not supplied)</div>
+  <div class="footer-brand"><div class="footer-dot"></div>MF Industry Dashboard · Page 4 of 4</div>
+</div>
+
+<script>
+const D =
+{"months": ["2022-01", "2022-02", "2022-03", "2022-04", "2022-05", "2022-06", "2022-07", "2022-08", "2022-09", "2022-10", "2022-11", "2022-12", "2023-01", "2023-02", "2023-03", "2023-04", "2023-05", "2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12", "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12"], "inflow": [11517, 11438, 12328, 11863, 12286, 12276, 12140, 12694, 12976, 13040, 13306, 13573, 13856, 13687, 14276, 14749, 14749, 14734, 15245, 15814, 16042, 16928, 17073, 17610, 18838, 19187, 20371, 20371, 21262, 21262, 23332, 23547, 24509, 25323, 25320, 26459, 26400, 25999, 25926, 26632, 26688, 27274, 28464, 28265, 29361, 29529, 30200, 31002], "accts": [4.91, 4.93, 5.09, 5.48, 5.55, 5.6, 5.65, 5.71, 5.8, 5.93, 6.0, 6.05, 6.13, 6.19, 6.32, 6.41, 6.5, 6.55, 6.65, 6.73, 6.82, 6.91, 7.0, 7.1, 7.2, 7.3, 7.4, 7.6, 7.78, 7.9, 8.0, 8.11, 8.22, 8.3, 8.4, 8.5, 8.22, 8.3, 8.11, 8.38, 8.5, 8.62, 8.75, 8.85, 9.0, 9.1, 9.2, 9.35], "nifty": [17339, 17425, 17815, 17488, 17598, 17741, 17457, 17820, 17998, 18218, 17661, 17922, 18023, 18990, 19184, 18858, 20073, 20362, 20355, 20618, 20444, 20588, 21430, 21222, 21520, 21733, 21654, 22293, 22425, 23038, 22830, 23128, 23125, 23472, 23392, 23338, 24401, 24612, 24637, 24687, 24414, 24514, 24794, 24724, 25814, 25555, 26340, 26178], "cmonths": ["2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03"], "cats": ["ELSS", "Flexi Cap", "Gilt", "Hybrid", "Large & Mid Cap", "Large Cap", "Liquid", "Mid Cap", "Sectoral/Thematic", "Short Duration", "Small Cap", "Value/Contra"], "heat": [{"cat": "ELSS", "vals": [466, 553, 472, 471, 499, 537, 537, 571, 521, 516, 437, 500], "total": 6080}, {"cat": "Flexi Cap", "vals": [4947, 5529, 4478, 4869, 5562, 5397, 6004, 6111, 4654, 5603, 6068, 4767], "total": 63989}, {"cat": "Gilt", "vals": [784, 836, 864, 959, 952, 925, 898, 704, 831, 744, 942, 956], "total": 10395}, {"cat": "Hybrid", "vals": [2955, 3487, 3163, 3291, 3684, 3015, 3314, 3264, 3538, 2967, 3360, 2830], "total": 38868}, {"cat": "Large & Mid Cap", "vals": [4214, 4368, 4610, 5023, 5411, 4528, 4581, 5556, 4878, 4816, 5524, 4243], "total": 57752}, {"cat": "Large Cap", "vals": [2413, 2076, 2519, 2574, 1940, 1879, 2255, 1870, 1923, 2025, 1925, 2234], "total": 25633}, {"cat": "Liquid", "vals": [37537, 41872, 40486, 34643, 41952, 35308, 39091, 40506, 34933, 33892, 32374, 38681], "total": 451275}, {"cat": "Mid Cap", "vals": [3897, 5300, 5047, 4548, 3899, 4960, 4106, 4336, 5023, 4316, 4819, 5061], "total": 55312}, {"cat": "Sectoral/Thematic", "vals": [8052, 8354, 10030, 9896, 8360, 8518, 7680, 7397, 9820, 7893, 9215, 8614], "total": 103829}, {"cat": "Short Duration", "vals": [4400, 4833, 4321, 4170, 4658, 5327, 4675, 5316, 4159, 4752, 4033, 4886], "total": 55530}, {"cat": "Small Cap", "vals": [3533, 4092, 3535, 3582, 3376, 4137, 4444, 3256, 4249, 4554, 3534, 4304], "total": 46596}, {"cat": "Value/Contra", "vals": [1328, 1361, 1386, 1582, 1308, 1334, 1595, 1436, 1414, 1339, 1400, 1497], "total": 16980}], "fy25": [{"cat": "Liquid", "val": 451275}, {"cat": "Sectoral/Thematic", "val": 103829}, {"cat": "Flexi Cap", "val": 63989}, {"cat": "Large & Mid Cap", "val": 57752}, {"cat": "Short Duration", "val": 55530}, {"cat": "Mid Cap", "val": 55312}, {"cat": "Small Cap", "val": 46596}, {"cat": "Hybrid", "val": 38868}, {"cat": "Large Cap", "val": 25633}, {"cat": "Value/Contra", "val": 16980}, {"cat": "Gilt", "val": 10395}, {"cat": "ELSS", "val": 6080}], "kpi_yoy": 10.0};
+
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.color = '#617291';
+
+const MLAB = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function mlabel(ym){ const [y,m]=ym.split('-'); return MLAB[+m-1]+" '"+y.slice(2); }
+
+// Slicers
+const ySel=document.getElementById('yearSlicer'), cSel=document.getElementById('catSlicer');
+[...new Set(D.months.map(m=>m.slice(0,4)))].forEach(y=>ySel.add(new Option(y,y)));
+D.cats.forEach(c=>cSel.add(new Option(c,c)));
+
+let comboChart, top5Chart;
+
+function refresh(){
+  // ---- Dual-axis combo (year filter) ----
+  let idx = D.months.map((m,i)=>i);
+  if(ySel.value) idx = idx.filter(i=>D.months[i].startsWith(ySel.value));
+  const labels = idx.map(i=>mlabel(D.months[i]));
+  const inflow = idx.map(i=>D.inflow[i]);
+  const nifty  = idx.map(i=>D.nifty[i]);
+
+  if(comboChart) comboChart.destroy();
+  const cc=document.getElementById('comboChart').getContext('2d');
+  const g=cc.createLinearGradient(0,0,0,280); g.addColorStop(0,'rgba(34,211,160,0.85)'); g.addColorStop(1,'rgba(34,211,160,0.35)');
+  comboChart=new Chart(cc,{
+    data:{labels, datasets:[
+      {type:'bar', label:'SIP Inflow (₹ Cr)', data:inflow, backgroundColor:g, borderRadius:3, borderSkipped:false, yAxisID:'y', order:2},
+      {type:'line', label:'NIFTY 50 Close', data:nifty, borderColor:'#F5A623', borderWidth:2.5, pointRadius:0, pointHoverRadius:5,
+        tension:0.35, yAxisID:'y1', order:1, backgroundColor:'rgba(245,166,35,0.05)', fill:false}
+    ]},
+    options:{responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+      plugins:{legend:{position:'bottom',labels:{font:{size:10},color:'#8FA4C0',boxWidth:12,boxHeight:8,usePointStyle:true,padding:14}},
+        tooltip:{backgroundColor:'#111D2E',borderColor:'rgba(167,139,250,0.3)',borderWidth:1,titleColor:'#8FA4C0',bodyColor:'#E6EDF8',
+          callbacks:{label:c=>c.dataset.yAxisID==='y'?` SIP: ₹${c.raw.toLocaleString('en-IN')} Cr`:` NIFTY 50: ${c.raw.toLocaleString('en-IN')}`}}},
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{font:{size:9},color:'#617291',maxTicksLimit:12}},
+        y:{position:'left',grid:{color:'rgba(255,255,255,0.04)'},ticks:{font:{size:9.5},color:'#22D3A0',callback:v=>'₹'+(v/1000).toFixed(0)+'k'},
+          title:{display:true,text:'SIP Inflow (₹ Cr)',color:'#22D3A0',font:{size:9}}},
+        y1:{position:'right',grid:{drawOnChartArea:false},ticks:{font:{size:9.5},color:'#F5A623',callback:v=>(v/1000).toFixed(0)+'k'},
+          title:{display:true,text:'NIFTY 50',color:'#F5A623',font:{size:9}}}
+      }}
+  });
+
+  // ---- Heatmap ----
+  let heatRows = D.heat.slice();
+  if(cSel.value) heatRows = heatRows.filter(r=>r.cat===cSel.value);
+  // sort by total desc
+  heatRows.sort((a,b)=>b.total-a.total);
+  const allVals = D.heat.flatMap(r=>r.vals);
+  const mn=Math.min(...allVals), mx=Math.max(...allVals);
+  function heatColor(v){
+    const t=(v-mn)/(mx-mn||1);
+    // light-yellow -> teal -> deep navy (YlGnBu-like)
+    const stops=[[255,255,217],[161,218,180],[65,182,196],[34,94,168],[12,44,132]];
+    const seg=t*(stops.length-1); const i=Math.min(stops.length-2,Math.floor(seg)); const f=seg-i;
+    const c=stops[i].map((s,k)=>Math.round(s+(stops[i+1][k]-s)*f));
+    return `rgb(${c[0]},${c[1]},${c[2]})`;
+  }
+  function txtColor(v){ return (v-mn)/(mx-mn||1)>0.55?'#EAF1FB':'#0a1020'; }
+  let html='<table class="heat-table"><thead><tr><th class="cat-h">Category</th>';
+  D.cmonths.forEach(m=>{const[y,mo]=m.split('-');html+=`<th>${MLAB[+mo-1]}<br><span style="color:#3d4d68">'${y.slice(2)}</span></th>`;});
+  html+='</tr></thead><tbody>';
+  heatRows.forEach(r=>{
+    html+=`<tr><td class="cat-c">${r.cat}</td>`;
+    r.vals.forEach(v=>{html+=`<td class="heat-cell"><div title="₹${v.toLocaleString('en-IN')} Cr" style="background:${heatColor(v)};color:${txtColor(v)}">${v>=1000?(v/1000).toFixed(1)+'k':v}</div></td>`;});
+    html+='</tr>';
+  });
+  html+='</tbody></table>';
+  document.getElementById('heatWrap').innerHTML=html;
+
+  // ---- Top 5 bar ----
+  let f5=D.fy25.slice();
+  if(cSel.value){ /* highlight selected but still show top5 */ }
+  f5=f5.slice(0,5);
+  if(top5Chart) top5Chart.destroy();
+  top5Chart=new Chart(document.getElementById('top5Chart'),{
+    type:'bar',
+    data:{labels:f5.map(d=>d.cat),
+      datasets:[{data:f5.map(d=>d.val),
+        backgroundColor:f5.map((d,i)=> cSel.value && d.cat===cSel.value ? '#F5A623' : `rgba(34,211,160,${0.95-i*0.13})`),
+        borderRadius:4, borderSkipped:false}]},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false},
+        tooltip:{backgroundColor:'#111D2E',borderColor:'rgba(34,211,160,0.3)',borderWidth:1,titleColor:'#8FA4C0',bodyColor:'#E6EDF8',
+          callbacks:{label:c=>` ₹${c.raw.toLocaleString('en-IN')} Cr`}}},
+      scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{font:{size:9.5},color:'#617291',callback:v=>'₹'+(v/1000).toFixed(0)+'k'}},
+              y:{grid:{display:false},ticks:{font:{size:10.5},color:'#8FA4C0'}}}}
+  });
+}
+
+document.getElementById('kpiYoY').textContent = (D.kpi_yoy>=0?'+':'')+D.kpi_yoy.toFixed(1)+'%';
+[ySel,cSel].forEach(s=>s.addEventListener('change',refresh));
+document.getElementById('resetBtn').addEventListener('click',()=>{ySel.value='';cSel.value='';refresh();});
+refresh();
+</script>
+</body>
+</html>
